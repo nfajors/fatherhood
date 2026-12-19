@@ -36,6 +36,10 @@ npm run dev                  # http://localhost:3000
 | `npm run emails:run` | Enroll people in email sequences and send what's due (what the cron does) |
 | `npm run stripe:prices` | Show (or `-- --apply`) the local prices to add to the Stripe plan prices |
 | `npm run revenue:settle -- YYYY-MM` | Settle the creator revenue pool for a month (default: last month; the monthly cron does this) |
+| `npm run admin:grant -- <email> [role]` | Make an existing account an admin (or `creator`/`user`); how the first admin is made |
+| `npm run launch:check [-- --production]` | Check every setting and ask each service whether it's set up as the app needs; changes nothing |
+| `npm run stream:setup [-- --watermark <png url>]` | Find the Stream customer code, create the signing key, register the webhook (and watermark) |
+| `npm run smoke -- <url> [--signup]` | Open every public page in a browser on desktop and phone; with `--signup`, check joining reaches Stripe Checkout |
 
 Environment variables are validated per integration when first used
 (`src/lib/env.ts`), so the app builds and tests run without secrets.
@@ -707,6 +711,6 @@ course catalog, course builder, video player with watch tracking and progress, C
 Voices library, My Learning, Fellow applications, creator Studio (uploads, review status and
 resubmission, dashboard, earnings), ratings and reviews, search, lesson downloads.
 
-Phase 1 is feature-complete. Phase 2 is complete: comments, collections, recommendations, trending, quizzes and certificates, email sequences and reply notifications, automated creator payouts (Stripe Connect), admin analytics, and the installable app (PWA) with a phone and tablet header. Phase 3 so far: the AI coach with personalized learning paths, organization licensing, Discussions (posts, groups, follows), international prices for English-speaking countries with Stripe Tax, and the iOS and Android app (Expo) with offline downloads and the coach. Before launch: configure the production services (Stripe and Stripe Connect,
-Cloudflare Stream and R2, Resend, Anthropic), run one real upload and download of each kind
-in staging, and write the terms (including content licensing for uploads).
+Phase 1 is feature-complete. Phase 2 is complete: comments, collections, recommendations, trending, quizzes and certificates, email sequences and reply notifications, automated creator payouts (Stripe Connect), admin analytics, and the installable app (PWA) with a phone and tablet header. Phase 3 so far: the AI coach with personalized learning paths, organization licensing, Discussions (posts, groups, follows), international prices for English-speaking countries with Stripe Tax, and the iOS and Android app (Expo) with offline downloads and the coach. Launch prep: draft legal pages (Terms, Privacy, Refunds, Fellow Agreement) awaiting the
+company's details and a lawyer's review, plus the admin, launch-check, Stream setup and smoke-test
+scripts. The steps to go live, and who does each, are in [docs/launch.md](docs/launch.md).
