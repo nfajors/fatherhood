@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState, type ChangeEvent, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -148,8 +149,12 @@ export function UploadForm({ canUploadLessons }: { canUploadLessons: boolean }) 
       </fieldset>
 
       <p className="text-xs text-muted">
-        Our standard Fatherhood.School watermark is added automatically. Every video is reviewed before it&apos;s published; by uploading you
-        confirm you have the right to share it.
+        Our standard Fatherhood.School watermark is added automatically. Every video is reviewed before it&apos;s published. By uploading you
+        agree to the{" "}
+        <Link href="/fellows/agreement" className="underline">
+          Fellow Agreement
+        </Link>
+        , and confirm you have the right to share this video and the permission of everyone in it.
       </p>
 
       {state.phase === "idle" ? (

@@ -33,7 +33,15 @@ export type StreamVideo = {
   creator?: string | null;
   meta?: Record<string, string>;
   watermark?: { uid: string } | null;
+  /** Watch page, https://customer-<code>.cloudflarestream.com/<uid>/watch */
+  preview?: string;
 };
+
+/** The customer code in a Stream delivery URL (https://customer-<code>.cloudflarestream.com/...), or null. */
+export function customerCodeFromUrl(url: string | undefined): string | null {
+  const match = url?.match(/^https:\/\/customer-([a-z0-9]+)\.cloudflarestream\.com\//);
+  return match?.[1] ?? null;
+}
 
 export type DirectUploadOptions = {
   /** Cloudflare rejects uploads longer than this. */
@@ -165,6 +173,40 @@ export class StreamClient {
       position: options.position ?? "lowerRight",
     });
     return result.uid;
+  }
+
+  /** Watermark profiles on the account. */
+  async listWatermarks(): Promise<{ uid: string; name: string }[]> {
+    return this.request("GET", "/watermarks");
+  }
+
+  /** Where Stream sends processing notifications, or null when no webhook is registered. */
+  async getWebhook(): Promise<{ notificationUrl: string } | null> {
+    try {
+      const result = await this.request<{ notificationUrl?: string } | null>("GET", "/webhook");
+      return result?.notificationUrl ? { notificationUrl: result.notificationUrl } : null;
+    } catch (error) {
+      if (error instanceof StreamApiError && error.status === 404) return null;
+      throw error;
+    }
+  }
+
+  /**
+   * Register the account's one webhook (replacing any earlier one). The returned secret signs every
+   * notification: store it as CLOUDFLARE_STREAM_WEBHOOK_SECRET.
+   */
+  async setWebhook(notificationUrl: string): Promise<{ notificationUrl: string; secret: string }> {
+    return this.request("PUT", "/webhook", { notificationUrl });
+  }
+
+  /** Ids of the signing keys that can sign playback tokens. */
+  async listSigningKeys(): Promise<{ id: string; created: string }[]> {
+    return this.request("GET", "/keys");
+  }
+
+  /** A new signing key. `jwk` (base64) is returned only now: store it as CLOUDFLARE_STREAM_SIGNING_KEY_JWK. */
+  async createSigningKey(): Promise<{ id: string; jwk: string }> {
+    return this.request("POST", "/keys");
   }
 
   /**

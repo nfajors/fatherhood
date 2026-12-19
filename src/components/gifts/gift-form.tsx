@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { GIFT_MESSAGE_MAX_CHARS, GIFT_TERMS, type PlanId } from "@/lib/config";
@@ -158,6 +159,17 @@ export function GiftForm({ defaultName, defaultEmail, prices }: { defaultName?: 
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
         {pending ? "Starting checkout..." : `Continue to payment: ${prices[plan]}`}
       </Button>
+      <p className="text-xs text-muted">
+        A one-time payment; gifts never renew. By buying you agree to our{" "}
+        <Link href="/terms" className="underline">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/refunds" className="underline">
+          refund policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
