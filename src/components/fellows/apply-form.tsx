@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ErrorText, useApiAction } from "@/components/use-api-action";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,13 @@ export function ApplyForm() {
         Link to a sample <span className="font-normal text-muted">(optional: a video, podcast, or writing of yours)</span>
         <input name="sampleUrl" type="url" maxLength={500} className={field} placeholder="https://" />
       </label>
+      <p className="text-xs text-muted">
+        By applying you agree to the{" "}
+        <Link href="/fellows/agreement" className="underline">
+          Fellow Agreement
+        </Link>
+        , which covers your videos and the creator pool.
+      </p>
       <Button type="submit" disabled={pending}>
         Apply to be a Fellow
       </Button>

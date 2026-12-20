@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { exportJWK, generateKeyPair, jwtVerify, decodeProtectedHeader } from "jose";
 import { describe, expect, it, vi } from "vitest";
-import { signPlaybackToken, StreamApiError, StreamClient, tusMetadata, verifyStreamWebhook } from "./stream";
+import { customerCodeFromUrl, signPlaybackToken, StreamApiError, StreamClient, tusMetadata, verifyStreamWebhook } from "./stream";
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -217,5 +217,45 @@ describe("verifyStreamWebhook", () => {
     expect(verifyStreamWebhook({ rawBody, secret, now, signatureHeader: null })).toBe(false);
     expect(verifyStreamWebhook({ rawBody, secret, now, signatureHeader: "garbage" })).toBe(false);
     expect(verifyStreamWebhook({ rawBody, secret, now, signatureHeader: `time=${time},sig1=abcd` })).toBe(false);
+  });
+});
+
+describe("account setup", () => {
+  const make = (impl: typeof fetch) => new StreamClient({ accountId: "acct", apiToken: "tok", customerCode: "", fetch: impl });
+
+  it("registers the webhook and returns its secret", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ success: true, result: { notificationUrl: "https://x.test/api/stream/webhook", secret: "s3" } }));
+    expect(await make(fetchMock as unknown as typeof fetch).setWebhook("https://x.test/api/stream/webhook")).toEqual({
+      notificationUrl: "https://x.test/api/stream/webhook",
+      secret: "s3",
+    });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://api.cloudflare.com/client/v4/accounts/acct/stream/webhook");
+    expect(init.method).toBe("PUT");
+    expect(JSON.parse(init.body as string)).toEqual({ notificationUrl: "https://x.test/api/stream/webhook" });
+  });
+
+  it("reads the webhook, or null when there is none", async () => {
+    const set = vi.fn(async () => jsonResponse({ success: true, result: { notificationUrl: "https://x.test/h", secret: "s" } }));
+    expect(await make(set as unknown as typeof fetch).getWebhook()).toEqual({ notificationUrl: "https://x.test/h" });
+    const none = vi.fn(async () => jsonResponse({ success: false, errors: [{ code: 10003, message: "not found" }] }, 404));
+    expect(await make(none as unknown as typeof fetch).getWebhook()).toBeNull();
+    const broken = vi.fn(async () => jsonResponse({ success: false, errors: [{ code: 10000, message: "auth" }] }, 403));
+    await expect(make(broken as unknown as typeof fetch).getWebhook()).rejects.toBeInstanceOf(StreamApiError);
+  });
+
+  it("creates and lists signing keys", async () => {
+    const create = vi.fn(async () => jsonResponse({ success: true, result: { id: "k1", jwk: "base64", pem: "x" } }));
+    expect(await make(create as unknown as typeof fetch).createSigningKey()).toMatchObject({ id: "k1", jwk: "base64" });
+    const [url, init] = create.mock.calls[0] as unknown as [string, RequestInit];
+    expect([url, init.method]).toEqual(["https://api.cloudflare.com/client/v4/accounts/acct/stream/keys", "POST"]);
+  });
+});
+
+describe("customerCodeFromUrl", () => {
+  it("reads the code from a delivery URL", () => {
+    expect(customerCodeFromUrl("https://customer-abc123.cloudflarestream.com/uid/watch")).toBe("abc123");
+    expect(customerCodeFromUrl("https://example.com/uid/watch")).toBeNull();
+    expect(customerCodeFromUrl(undefined)).toBeNull();
   });
 });

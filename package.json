@@ -25,7 +25,11 @@
     "themes:assign": "tsx --env-file-if-exists=.env.local scripts/themes-assign.ts",
     "gifts:deliver": "tsx --env-file-if-exists=.env.local scripts/gifts-deliver.ts",
     "emails:run": "tsx --env-file-if-exists=.env.local scripts/emails-run.ts",
-    "cron:tick": "node --env-file-if-exists=.env.local scripts/cron-tick.mjs"
+    "cron:tick": "node --env-file-if-exists=.env.local scripts/cron-tick.mjs",
+    "admin:grant": "tsx --env-file-if-exists=.env.local scripts/admin-grant.ts",
+    "launch:check": "tsx --env-file-if-exists=.env.local scripts/launch-check.ts",
+    "stream:setup": "tsx --env-file-if-exists=.env.local scripts/stream-setup.ts",
+    "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.1",

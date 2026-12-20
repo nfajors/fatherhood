@@ -53,6 +53,18 @@ export default async function PricingPage() {
         Prices in {region.currency.toUpperCase()} for {region.code === "XX" ? "your country" : region.name}. {taxNote(region)}. Not right? Choose your country at the
         bottom of the page.
       </p>
+      <p className="mt-2 text-sm text-muted">
+        Memberships renew automatically at the same price each month or year until you cancel, which you can do any time from your account.
+        By joining you agree to our{" "}
+        <Link href="/terms" className="underline">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/refunds" className="underline">
+          refund policy
+        </Link>
+        .
+      </p>
 
       <ul className="mt-12 grid gap-3 text-ink sm:grid-cols-2">
         {INCLUDED.map((item) => (
