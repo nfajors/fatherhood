@@ -3,6 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { bearer } from "better-auth/plugins/bearer";
 import { headers } from "next/headers";
+import { CLIENT_IP_HEADERS } from "@/lib/client-ip";
 import { getDb, schema } from "@/lib/db";
 import type { UserRole } from "@/lib/db/schema";
 import { appUrl, authEnv } from "@/lib/env";
@@ -42,6 +43,7 @@ function createAuth() {
       },
     },
     socialProviders: google,
+    advanced: { ipAddress: { ipAddressHeaders: CLIENT_IP_HEADERS } },
     user: {
       additionalFields: {
         // Never settable from sign-up; admins grant creator/admin roles.
