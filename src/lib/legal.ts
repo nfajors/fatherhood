@@ -9,7 +9,7 @@ export const LEGAL = {
   /** The registered company that runs the site, e.g. "Fatherhood School LLC". */
   entityName: null as string | null,
   /** Mailing address for legal notices (may be the same as EMAIL_POSTAL_ADDRESS). */
-  noticeAddress: null as string | null,
+  noticeAddress: "115 Conley Road #1141, Columbia, MO 65201, USA" as string | null,
   /** US state whose law governs the Terms and whose courts hear disputes, e.g. "Delaware". */
   governingState: null as string | null,
   /** Where members write about anything: billing, refunds, accounts. */

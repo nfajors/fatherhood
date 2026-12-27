@@ -26,14 +26,14 @@ Defaults are what the drafts and code assume today. Change any of them by tellin
 | Decision | Default now | Where it lives |
 |---|---|---|
 | Launch date | Not set. Suggest: the book's release date, with a soft launch to Fellows 3 to 4 weeks before | — |
-| Legal entity, notice address, governing state | Not set: pages show "[to be confirmed]" | `src/lib/legal.ts` |
+| Legal entity, governing state (the notice address is set) | Not set: pages show "[to be confirmed]" | `src/lib/legal.ts` |
 | Lawyer review of the legal pages | Required before launch (`launch:check -- --production` fails until `reviewedOn` is set) | `src/lib/legal.ts` |
 | Money-back guarantee | 7 days on new memberships **and** on annual renewals; 14 days in the UK and EU (the law there); unredeemed gifts refundable for 7 days | `/refunds` |
 | Creator pool | 25% of membership and organization revenue; 30 days' notice before changing it | `src/lib/revenue/policy.ts`, `/fellows/agreement` |
 | Fellow payouts | US Fellows only at launch (Stripe Express, US) | `/fellows/agreement` |
 | Book-buyer offer | None yet. Suggest: a reader code for the first month free, or 20% off the first year, printed in the book and on `/book` | Needs a small build (Stripe promotion code at checkout) |
 | Phone apps at launch | Web first; apps 4 to 8 weeks later | `mobile/README.md` |
-| Postal address for email footers | Not set (US law requires one; a PO box or virtual mailbox is fine) | `EMAIL_POSTAL_ADDRESS` |
+| Postal address for email footers | 115 Conley Road #1141, Columbia, MO 65201, USA (set on staging; set it on production too) | `EMAIL_POSTAL_ADDRESS` |
 
 ## 2. Accounts and keys (Nique, with Claude's scripts)
 
