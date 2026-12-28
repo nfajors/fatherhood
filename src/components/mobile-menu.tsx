@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { accountLinks } from "@/components/header-account";
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 
 /**
  * The header on small screens: Join (when signed out) and a menu button that opens
@@ -16,7 +16,7 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
   const pathname = usePathname();
   const panelId = useId();
   const button = useRef<HTMLButtonElement>(null);
-  const { data, isPending } = authClient.useSession();
+  const { data, isPending } = useSession();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
