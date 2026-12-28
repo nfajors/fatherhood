@@ -40,6 +40,8 @@ import {
 const url = process.env.TEST_DATABASE_URL;
 const NOW = new Date("2026-11-22T15:00:00Z");
 const later = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
+/** Posting checks memberships against the real clock, not NOW, so this must never pass. */
+const MEMBERSHIP_END = new Date("2099-01-01T00:00:00Z");
 
 const person = (id: string, role: SessionUser["role"] = "user"): SessionUser => ({ id, email: `${id}@test.dev`, name: `${id[0]!.toUpperCase()}${id.slice(1)} Smith`, role, stripeCustomerId: null });
 const member = person("marcus");
@@ -96,8 +98,8 @@ describe.skipIf(!url)("discussions (Postgres)", () => {
     await db.execute(sql`truncate posts, post_reactions, post_reports, follows, discussion_group_members, discussion_groups, email_sends, email_preferences, subscriptions, "user" cascade`);
     for (const p of [member, other, reader, fellow, admin]) await db.insert(schema.user).values({ id: p.id, name: p.name, email: p.email, role: p.role });
     await db.insert(schema.subscriptions).values([
-      { userId: "marcus", plan: "monthly", status: "active", currentPeriodEnd: later(60 * 24 * 30) },
-      { userId: "sam", plan: "annual", status: "active", currentPeriodEnd: later(60 * 24 * 30) },
+      { userId: "marcus", plan: "monthly", status: "active", currentPeriodEnd: MEMBERSHIP_END },
+      { userId: "sam", plan: "annual", status: "active", currentPeriodEnd: MEMBERSHIP_END },
     ]);
     screener = new FakeScreener();
   });

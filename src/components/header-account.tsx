@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
+import { useSession } from "@/lib/use-session";
 
 /** Account links for the signed-in user's role, in header order. */
 export function accountLinks(role: string | undefined) {
@@ -17,7 +17,7 @@ export function accountLinks(role: string | undefined) {
 
 /** Right side of the header on wide screens. Client-side, so marketing pages stay static. */
 export function HeaderAccount() {
-  const { data, isPending } = authClient.useSession();
+  const { data, isPending } = useSession();
   if (isPending) return <div className="h-9 w-32" aria-hidden />;
   if (!data) {
     return (
