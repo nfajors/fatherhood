@@ -48,11 +48,11 @@ export default async function HomePage() {
           </div>
           <Image
             src={shoulders}
-            alt="A father carrying his smiling son on his shoulders"
+            alt="A father laughing with his daughter on his shoulders"
             priority
             placeholder="blur"
             sizes="(min-width: 1024px) 460px, 100vw"
-            className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_28%] lg:aspect-[4/5]"
+            className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_45%] lg:aspect-[4/5]"
           />
         </div>
       </section>

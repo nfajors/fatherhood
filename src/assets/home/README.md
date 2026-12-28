@@ -5,7 +5,7 @@ needed). The people are models, so never present them as members, Fellows or end
 
 | File | Source |
 |---|---|
-| `shoulders.jpg` | https://www.pexels.com/photo/content-black-father-carrying-son-on-shoulders-on-street-6624475/ |
+| `shoulders.jpg` | https://www.pexels.com/photo/happy-daughter-sitting-on-father-shoulders-12788499/ |
 | `hug.jpg` | https://www.pexels.com/photo/a-man-carrying-a-child-laughing-8297552/ |
 | `close-up.jpg` | https://www.pexels.com/photo/happy-father-and-son-4586688/ |
 | `cuddle.jpg` | https://www.pexels.com/photo/father-and-daughter-laughing-10565624/ |
