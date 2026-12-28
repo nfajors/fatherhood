@@ -51,8 +51,8 @@ export default async function HomePage() {
             alt="A father laughing with his daughter on his shoulders"
             priority
             placeholder="blur"
-            sizes="(min-width: 1024px) 460px, 100vw"
-            className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_45%] lg:aspect-[4/5]"
+            sizes="(min-width: 480px) 460px, 100vw"
+            className="mx-auto aspect-square w-full max-w-md rounded-lg object-cover object-[50%_45%] lg:aspect-[4/5] lg:max-w-none lg:object-[50%_58%]"
           />
         </div>
       </section>
