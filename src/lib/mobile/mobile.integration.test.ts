@@ -17,6 +17,8 @@ import { MOBILE_POLICY } from "./policy";
 const url = process.env.TEST_DATABASE_URL;
 const NOW = new Date("2026-11-22T12:00:00Z");
 const DAY = 24 * 60 * 60 * 1000;
+/** Memberships are checked against the real clock, not NOW, so this must never pass. */
+const MEMBERSHIP_END = new Date("2099-01-01T00:00:00Z");
 
 describe.skipIf(!url)("mobile (Postgres)", () => {
   let client: postgres.Sql;
@@ -62,7 +64,7 @@ describe.skipIf(!url)("mobile (Postgres)", () => {
       plan: "annual",
       status: "active",
       stripeSubscriptionId: "sub_1",
-      currentPeriodEnd: new Date("2027-06-01T00:00:00Z"),
+      currentPeriodEnd: MEMBERSHIP_END,
     });
     const [lesson, preview, story, pending] = await db
       .insert(schema.videos)
@@ -199,7 +201,7 @@ describe.skipIf(!url)("mobile (Postgres)", () => {
   describe("screens", () => {
     it("says who he is and whether he's a member, without prices", async () => {
       const me = meView({ id: "member", name: "Marcus Lee", email: "marcus@test.dev" }, await viewer("member"), NOW);
-      expect(me).toMatchObject({ member: true, memberUntil: "2027-06-01T00:00:00.000Z", offline: { licenseDays: 30 } });
+      expect(me).toMatchObject({ member: true, memberUntil: MEMBERSHIP_END.toISOString(), offline: { licenseDays: 30 } });
       expect(meView({ id: "visitor", name: "Sam", email: "sam@test.dev" }, await viewer("visitor"), NOW)).toMatchObject({ member: false, memberUntil: null });
       expect(JSON.stringify(me)).not.toMatch(/price|\$|usd/i);
     });
