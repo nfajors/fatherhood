@@ -32,6 +32,11 @@ export function authEnv() {
   });
 }
 
+/** Google sign-in needs both keys; without them its button stays hidden. */
+export function googleSignInEnabled(): boolean {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
+
 export function stripeEnv() {
   return parse("Stripe", {
     STRIPE_SECRET_KEY: required,
