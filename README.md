@@ -67,7 +67,8 @@ safe to run twice.
 **Postgres.** Any Postgres 15+ (Railway's Postgres in production). Set `DATABASE_URL`.
 
 **Better Auth.** Set `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and `BETTER_AUTH_URL`.
-Google sign-in turns on when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
+Google sign-in turns on when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set; until then its
+button is hidden.
 Roles are `user`, `creator` (Fellow) and `admin`; they cannot be set at sign-up.
 Paid access is not a role: it is derived from the `subscriptions` table.
 

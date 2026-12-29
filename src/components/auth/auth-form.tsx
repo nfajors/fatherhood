@@ -11,7 +11,7 @@ function safeNext(value: string | null): string {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/account";
 }
 
-export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
+export function AuthForm({ mode, google }: { mode: "sign-in" | "sign-up"; google: boolean }) {
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +35,17 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
     }
     router.push(next);
     router.refresh();
+  }
+
+  async function onGoogle() {
+    setPending(true);
+    setError(null);
+    // On success the browser leaves for Google, so stay pending.
+    const result = await authClient.signIn.social({ provider: "google", callbackURL: next });
+    if (result.error) {
+      setPending(false);
+      setError("Google sign-in isn't working right now. Please use your email and password instead.");
+    }
   }
 
   const field = "mt-1 block w-full rounded-md border border-navy-900/20 bg-white px-3 py-2.5 text-ink";
@@ -89,14 +100,11 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Please wait..." : mode === "sign-up" ? "Create account" : "Sign in"}
       </Button>
-      <Button
-        type="button"
-        variant="outline"
-        className="w-full"
-        onClick={() => authClient.signIn.social({ provider: "google", callbackURL: next })}
-      >
-        Continue with Google
-      </Button>
+      {google && (
+        <Button type="button" variant="outline" disabled={pending} className="w-full" onClick={onGoogle}>
+          Continue with Google
+        </Button>
+      )}
       <p className="text-center text-sm text-muted">
         {mode === "sign-up" ? (
           <>
