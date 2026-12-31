@@ -13,8 +13,8 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
-  title: { default: `${SITE.name}: education for fathers`, template: `%s | ${SITE.name}` },
-  description: SITE.tagline,
+  title: { default: `${SITE.name}: online parenting courses for dads`, template: `%s | ${SITE.name}` },
+  description: SITE.description,
   openGraph: { siteName: SITE.name, type: "website" },
   applicationName: SITE.name,
   appleWebApp: { capable: true, title: "Fatherhood", statusBarStyle: "black-translucent" },

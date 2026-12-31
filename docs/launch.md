@@ -61,6 +61,9 @@ Put keys straight into Railway's variables. Never paste them into a chat.
    portal, Connect (Express, with 1099 tax reporting) and Stripe Tax (head office address and the
    states or countries you register in). README "Services" and "Creator payouts" list the exact
    events. `npm run stripe:prices -- --apply` adds the local prices. Repeat in live mode for launch.
+   Also turn on **Settings → Billing → Subscriptions and emails → Send emails about upcoming
+   renewals** (7 days before): a member surprised by a $199 renewal asks for a refund, and
+   several US states require the reminder for annual plans.
 5. **Cloudflare.** Turn on Stream and R2. Create an API token with *Stream: Edit*, an R2 bucket
    (private) and an R2 token with read and write on it, and the bucket's CORS rule (README "Lesson
    downloads"). Then add the logo PNG to the repository as `public/watermark.png`, deploy, and run

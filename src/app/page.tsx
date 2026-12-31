@@ -7,8 +7,9 @@ import piggyback from "@/assets/home/piggyback.jpg";
 import shoulders from "@/assets/home/shoulders.jpg";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
-import { SITE } from "@/lib/config";
 import { currentRegion } from "@/lib/region-server";
+import { weeklyCost } from "@/components/pricing/plan-cards";
+import { MONEY_BACK_GUARANTEE_DAYS, SITE } from "@/lib/config";
 import { formatPrice, priceFor } from "@/lib/regions";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ const PHOTOS = [
 
 export default async function HomePage() {
   const region = await currentRegion();
-  const annual = formatPrice(priceFor("annual", region.currency), region.currency, region.locale);
+  const weekly = formatPrice(weeklyCost(priceFor("annual", region.currency)), region.currency, region.locale);
   return (
     <>
       <section className="bg-navy-950 text-white">
@@ -39,12 +40,19 @@ export default async function HomePage() {
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link href="/pricing">Join for {annual}/year</Link>
+                <Link href="/start">Find your starting point</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
                 <Link href="/community">Watch free stories</Link>
               </Button>
             </div>
+            <p className="mt-5 text-sm text-white/60">
+              Three questions, then your plan.{" "}
+              <Link href="/pricing" className="underline underline-offset-4 hover:text-white">
+                Membership is {weekly} a week
+              </Link>
+              , billed yearly, with a {MONEY_BACK_GUARANTEE_DAYS}-day money-back guarantee.
+            </p>
           </div>
           <Image
             src={shoulders}
@@ -75,23 +83,23 @@ export default async function HomePage() {
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
         <Card>
-          <CardTitle>Professional Academy</CardTitle>
+          <CardTitle>Know what to do next</CardTitle>
           <CardDescription>
-            Structured courses with workbooks and reflection exercises. Lessons of 8 to 20 minutes you can finish
-            between bedtime and lights out.
+            The Professional Academy: structured courses with workbooks and reflection exercises. Lessons of 8 to 20
+            minutes you can finish between bedtime and lights out.
           </CardDescription>
         </Card>
         <Card>
-          <CardTitle>Community Voices</CardTitle>
+          <CardTitle>Hear it from fathers who&apos;ve been there</CardTitle>
           <CardDescription>
-            Short, honest videos from approved fathers: what they wish they had known, and what they are learning
+            Community Voices: short, honest videos from approved fathers: what they wish they had known, and what they are learning
             now. Free for everyone.
           </CardDescription>
         </Card>
         <Card>
-          <CardTitle>{SITE.bookTitle}</CardTitle>
+          <CardTitle>Put the book to work</CardTitle>
           <CardDescription>
-            Companion courses that go deeper into the book&apos;s case studies, with early access for readers.
+            Companion courses to <em>{SITE.bookTitle}</em> that go deeper into the book&apos;s case studies, with early access for readers.
           </CardDescription>
         </Card>
       </section>
