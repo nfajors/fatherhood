@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import closeUp from "@/assets/home/close-up.jpg";
 import cuddle from "@/assets/home/cuddle.jpg";
-import hug from "@/assets/home/hug.jpg";
 import piggyback from "@/assets/home/piggyback.jpg";
+import reading from "@/assets/home/reading.jpg";
 import shoulders from "@/assets/home/shoulders.jpg";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 /** Stock photos (sources in src/assets/home/README.md). `position` keeps the faces in the crop. */
 const PHOTOS = [
-  { src: hug, alt: "A father hugging his laughing son outdoors", position: "50% 25%" },
+  { src: reading, alt: "A father and his teenage daughter talking over a book at home", position: "50% 50%" },
   { src: closeUp, alt: "A smiling father with his laughing toddler leaning over his shoulder", position: "50% 30%" },
   { src: cuddle, alt: "A father and daughter laughing together on the floor at home", position: "42% 50%" },
   { src: piggyback, alt: "A father laughing as his son climbs on his back", position: "50% 30%" },
