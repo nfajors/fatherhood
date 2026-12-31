@@ -53,7 +53,8 @@ export async function POST(request: Request) {
       submit: { message: `${MONEY_BACK_GUARANTEE_DAYS}-day money-back guarantee.` },
     },
     success_url: `${appUrl()}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${appUrl()}/pricing`,
+    // Leaving checkout isn't a no to the site: /pricing answers with a smaller step.
+    cancel_url: `${appUrl()}/pricing?left=${parsed.data.plan}`,
   });
 
   return NextResponse.json({ url: checkout.url });

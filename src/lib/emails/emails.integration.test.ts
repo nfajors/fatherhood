@@ -134,7 +134,7 @@ describe.skipIf(!url)("email sequences (Postgres)", () => {
     expect(await enrollment("sam", "welcome")).toMatchObject({ status: "exited", exitReason: "became_member" });
     expect(mailer.subjects()).toEqual(["sam@test.dev: Welcome to Fatherhood.School", "sam@test.dev: Your membership is active"]);
     // Onboarding is timed from when they joined the sequence.
-    await run(hours(49 + 72));
+    await run(hours(49 + 24));
     expect(mailer.sent.at(-1)!.subject).toBe("Ten minutes is enough to start");
   });
 

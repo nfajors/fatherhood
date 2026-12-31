@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 const PUBLIC_PAGES = [
   "/",
   "/pricing",
+  "/start",
   "/academy",
   "/community",
   "/themes",

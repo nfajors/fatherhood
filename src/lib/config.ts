@@ -6,6 +6,9 @@ export const SITE = {
   name: "Fatherhood.School",
   domain: "fatherhood.school",
   tagline: "Serious education for fathers and the men who will become them.",
+  /** For search results and link previews: what a father gets, in the words he'd search for. */
+  description:
+    "Online parenting courses for dads and fathers-to-be. Short video lessons and honest stories from other fathers, so you know what to do at every stage.",
   bookTitle: "Fatherhood in Focus",
 } as const;
 

@@ -39,6 +39,8 @@ if (!playwright) {
 const PAGES = [
   "/",
   "/pricing",
+  "/start",
+  "/start?stage=new_dad&focus=presence&time=daily",
   "/academy",
   "/community",
   "/themes",

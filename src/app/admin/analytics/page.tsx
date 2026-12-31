@@ -140,12 +140,18 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
               <ColumnChart columns={daily(joined.daily)} unit={["sign-up", "sign-ups"]} emptyText="No sign-ups in this range." tableHeading="Day" />
             </div>
           </Card>
-          <Kpi
-            label="Became members"
-            value={percent(joined.conversionRate)}
-            className="content-start"
-            detail={`${joined.becameMembers} of the ${joined.count.current} people who signed up in this range have a membership (or gift).`}
-          />
+          <div className="grid content-start gap-4">
+            <Kpi
+              label="Became members"
+              value={percent(joined.conversionRate)}
+              detail={`${joined.becameMembers} of the ${joined.count.current} people who signed up in this range have a membership (or gift).`}
+            />
+            <Kpi
+              label="Revenue per sign-up"
+              value={joined.count.current > 0 ? formatAmount(Math.round(money.totalCents.current / joined.count.current), "usd") : "–"}
+              detail={`The last ${days} days' revenue divided by the last ${days} days' sign-ups. Watch this more than the sign-up count.`}
+            />
+          </div>
         </div>
       </Section>
 

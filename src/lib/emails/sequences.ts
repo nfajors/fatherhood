@@ -171,7 +171,8 @@ const memberOnboarding: Sequence = {
     },
     {
       id: "first-week",
-      delayHours: 72,
+      // The day after joining: a reason to come back on day two, while it's fresh.
+      delayHours: 24,
       render: (ctx) => {
         if (ctx.continueItem) {
           return {
